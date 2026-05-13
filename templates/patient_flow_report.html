@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ report_title }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        {{ css_styles }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ report_title }}</h1>
+            <p class="subtitle">生成时间：{{ generated_at }}</p>
+            <div class="summary-info">
+                <span>患者总数：{{ total_patients }}</span>
+                <span>地点总数：{{ total_locations }}</span>
+                <span>异常节点：{{ anomaly_count }}</span>
+            </div>
+        </header>
+
+        <nav class="toc">
+            <h2>目录</h2>
+            <ul>
+                <li><a href="#timeline">患者动线时间轴</a></li>
+                <li><a href="#distribution">等待时长分布</a></li>
+                <li><a href="#bottlenecks">堵点排名</a></li>
+            </ul>
+        </nav>
+
+        <section id="timeline">
+            <h2>患者动线时间轴</h2>
+            <div class="timeline-container">
+                {{ timeline_content }}
+            </div>
+        </section>
+
+        <section id="distribution">
+            <h2>等待时长分布</h2>
+            <div id="wait-chart" style="width:100%;height:400px;"></div>
+        </section>
+
+        <section id="bottlenecks">
+            <h2>堵点排名</h2>
+            {{ bottleneck_table }}
+        </section>
+    </div>
+
+    <script>
+        {{ js_scripts }}
+    </script>
+</body>
+</html>
